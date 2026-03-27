@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>책온도 - 도서 상세</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <!-- 상단 탑바 -->
+    <div class="top-bar">
+        <div class="top-bar-inner">
+            <span><i class="fa-solid fa-sun"></i> 오늘의 온도: 따뜻한 봄날 22°C</span>
+            <div class="top-bar-links">
+                <a href="#"><i class="fa-regular fa-user"></i> 로그인</a>
+                <a href="#"><i class="fa-solid fa-user-plus"></i> 회원가입</a>
+                <a href="#"><i class="fa-regular fa-circle-question"></i> 고객센터</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 헤더 -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-mark">
+                    <i class="fa-solid fa-temperature-three-quarters"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>책온도</h1>
+                    <span class="logo-sub">Book Ondo</span>
+                </div>
+            </a>
+            <div class="search-bar">
+                <select class="search-category">
+                    <option>통합검색</option>
+                    <option>제목</option>
+                    <option>저자</option>
+                    <option>출판사</option>
+                </select>
+                <input type="text" id="searchInput" placeholder="어떤 책을 찾고 계신가요?" />
+                <button id="searchBtn" class="search-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+            <div class="header-icons">
+                <a href="#" class="icon-link">
+                    <i class="fa-regular fa-heart"></i>
+                    <span>찜목록</span>
+                </a>
+                <a href="#" class="icon-link">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>내서재</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1단 네비게이션 -->
+    <nav class="main-nav nav-primary">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-link active"><strong>국내도서</strong></a>
+            <a href="#" class="nav-link">전자책</a>
+            <a href="#" class="nav-link">외국도서</a>
+            <a href="#" class="nav-link">책온도 굿즈</a>
+            <a href="#" class="nav-link">중고도서</a>
+            <a href="#" class="nav-link">음반</a>
+            <a href="#" class="nav-link">블루레이</a>
+            <a href="#" class="nav-link">커피</a>
+        </div>
+    </nav>
+
+    <!-- 2단 네비게이션 -->
+    <nav class="main-nav nav-secondary">
+        <div class="nav-inner">
+            <a href="#" class="nav-link"><i class="fa-solid fa-bars"></i> 분야보기</a>
+            <a href="#" class="nav-link nav-highlight">읽기의 계보</a>
+            <a href="#" class="nav-link">추천마법사</a>
+            <a href="#" class="nav-link">베스트</a>
+            <a href="#" class="nav-link">새로나온책</a>
+            <a href="#" class="nav-link">이벤트</a>
+            <a href="#" class="nav-link">정가인하도서</a>
+            <a href="#" class="nav-link">추천도서</a>
+            <a href="#" class="nav-link">작가와의 만남</a>
+            <a href="#" class="nav-link">북펀드</a>
+        </div>
+    </nav>
+
+    <!-- 상세 페이지 메인 -->
+    <main class="detail-page">
+
+        <!-- 브레드크럼 -->
+        <div class="detail-breadcrumb">
+            <a href="index.html">HOME</a> <i class="fa-solid fa-chevron-right"></i>
+            <a href="index.html">국내도서</a> <i class="fa-solid fa-chevron-right"></i>
+            <span id="detailCategory">소설</span>
+        </div>
+
+        <!-- 상단: 책 커버 + 정보 -->
+        <section class="detail-top">
+            <div class="detail-cover">
+                <img id="detailCover" src="" alt="책 표지" onerror="this.onerror=null;this.src='img/36_1.jpg'">
+                <div class="detail-cover-btns">
+                    <button><i class="fa-regular fa-heart"></i> 찜하기</button>
+                    <button><i class="fa-solid fa-share-nodes"></i> 공유</button>
+                </div>
+            </div>
+            <div class="detail-info">
+                <h1 id="detailTitle" class="detail-title"></h1>
+                <div class="detail-meta-row">
+                    <span id="detailAuthors" class="detail-authors"></span>
+                    <span class="detail-meta-sep">|</span>
+                    <span id="detailPublisher" class="detail-publisher"></span>
+                    <span class="detail-meta-sep">|</span>
+                    <span id="detailDate" class="detail-date"></span>
+                </div>
+
+                <div class="detail-rating">
+                    <div class="detail-stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <span class="detail-rating-score">9.2</span>
+                    <span class="detail-rating-count">| Sale Point: <strong>1,632</strong></span>
+                </div>
+
+                <table class="detail-price-table">
+                    <tr>
+                        <th>정가</th>
+                        <td id="detailOrigPrice" class="detail-orig-price"></td>
+                    </tr>
+                    <tr class="detail-sale-row">
+                        <th>판매가</th>
+                        <td>
+                            <span id="detailSalePrice" class="detail-sale-price"></span>
+                            <span id="detailDiscount" class="detail-discount"></span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>마일리지</th>
+                        <td id="detailMileage" class="detail-mileage"></td>
+                    </tr>
+                </table>
+
+                <div class="detail-delivery">
+                    <i class="fa-solid fa-truck-fast"></i>
+                    <span>배송료: 무료 &nbsp;|&nbsp; 내일(화) 도착 예정</span>
+                </div>
+
+                <div class="detail-isbn">
+                    <span>ISBN: <span id="detailIsbn"></span></span>
+                </div>
+
+                <div class="detail-quantity">
+                    <label>수량</label>
+                    <div class="detail-qty-control">
+                        <button onclick="changeQty(-1)">-</button>
+                        <input type="number" id="detailQty" value="1" min="1" readonly>
+                        <button onclick="changeQty(1)">+</button>
+                    </div>
+                </div>
+
+                <div class="detail-action-btns">
+                    <button class="detail-btn-cart"><i class="fa-solid fa-cart-shopping"></i> 장바구니 담기</button>
+                    <button class="detail-btn-buy">바로구매</button>
+                    <button class="detail-btn-ebook"><i class="fa-solid fa-tablet-screen-button"></i> eBook</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 탭 네비게이션 -->
+        <nav class="detail-tab-nav">
+            <button class="detail-tab active" data-target="detailDesc">책 소개</button>
+            <button class="detail-tab" data-target="detailAuthor">저자 소개</button>
+            <button class="detail-tab" data-target="detailPublisherInfo">출판사 서평</button>
+            <button class="detail-tab" data-target="detailReview">리뷰</button>
+            <button class="detail-tab" data-target="detailEvent">이벤트</button>
+        </nav>
+
+        <!-- 책 소개 -->
+        <section class="detail-section" id="detailDesc">
+            <h2 class="detail-section-title"><i class="fa-solid fa-book-open"></i> 책 소개</h2>
+            <div class="detail-desc-content" id="detailDescText">
+            </div>
+        </section>
+
+        <!-- 저자 소개 -->
+        <section class="detail-section" id="detailAuthor">
+            <h2 class="detail-section-title"><i class="fa-solid fa-pen-fancy"></i> 저자 소개</h2>
+            <div class="detail-author-card">
+                <div class="detail-author-avatar">
+                    <i class="fa-solid fa-user-pen"></i>
+                </div>
+                <div class="detail-author-info">
+                    <h3 id="detailAuthorName"></h3>
+                    <p id="detailAuthorBio">작가의 상세 소개 정보를 불러올 수 없습니다. 외부 링크에서 확인해 주세요.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 출판사 서평 -->
+        <section class="detail-section" id="detailPublisherInfo">
+            <h2 class="detail-section-title"><i class="fa-solid fa-building-columns"></i> 출판사 서평</h2>
+            <div class="detail-publisher-review">
+                <div class="detail-publisher-logo">
+                    <i class="fa-solid fa-building"></i>
+                    <span id="detailPubName"></span>
+                </div>
+                <p id="detailPubReview" class="detail-pub-text">이 책은 독자들에게 깊은 감동과 울림을 전합니다. 작가 특유의 섬세한 문체로 그려낸 이야기가 마음에 오래 남을 것입니다.</p>
+            </div>
+        </section>
+
+        <!-- 기본 정보 -->
+        <section class="detail-section">
+            <h2 class="detail-section-title"><i class="fa-solid fa-circle-info"></i> 기본정보</h2>
+            <table class="detail-spec-table">
+                <tr><th>ISBN</th><td id="detailSpecIsbn"></td></tr>
+                <tr><th>쪽수</th><td>-</td></tr>
+                <tr><th>크기</th><td>128 x 188mm</td></tr>
+                <tr><th>발행일</th><td id="detailSpecDate"></td></tr>
+                <tr><th>출판사</th><td id="detailSpecPub"></td></tr>
+            </table>
+        </section>
+
+        <!-- 이 책의 시리즈 -->
+        <section class="detail-section">
+            <h2 class="detail-section-title"><i class="fa-solid fa-layer-group"></i> 이 책의 시리즈</h2>
+            <div class="detail-series">
+                <div class="detail-series-info">
+                    <span>이 저자의 베스트셀러 시리즈</span>
+                    <div class="detail-series-btns">
+                        <button>시리즈 전권</button>
+                        <button>세트 보기</button>
+                        <button class="detail-btn-series-buy">전권 담기</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 리뷰 -->
+        <section class="detail-section" id="detailReview">
+            <h2 class="detail-section-title"><i class="fa-solid fa-comments"></i> 리뷰 <span class="detail-review-count">(3)</span></h2>
+
+            <div class="detail-review-summary">
+                <div class="detail-review-avg">
+                    <span class="detail-avg-score">9.2</span>
+                    <div class="detail-avg-stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                </div>
+                <div class="detail-review-bars">
+                    <div class="detail-bar-row"><span>5점</span><div class="detail-bar"><div class="detail-bar-fill" style="width:70%"></div></div><span>1.7만</span></div>
+                    <div class="detail-bar-row"><span>4점</span><div class="detail-bar"><div class="detail-bar-fill" style="width:20%"></div></div><span>0.5만</span></div>
+                    <div class="detail-bar-row"><span>3점</span><div class="detail-bar"><div class="detail-bar-fill" style="width:8%"></div></div><span>0.2만</span></div>
+                    <div class="detail-bar-row"><span>2점</span><div class="detail-bar"><div class="detail-bar-fill" style="width:1%"></div></div><span>80</span></div>
+                    <div class="detail-bar-row"><span>1점</span><div class="detail-bar"><div class="detail-bar-fill" style="width:1%"></div></div><span>30</span></div>
+                </div>
+            </div>
+
+            <div class="detail-review-write">
+                <textarea placeholder="이 책에 대한 리뷰를 남겨주세요..." rows="3"></textarea>
+                <button class="detail-btn-review">리뷰 등록</button>
+            </div>
+
+            <div class="detail-review-list">
+                <div class="detail-review-item">
+                    <div class="detail-review-header">
+                        <div class="detail-reviewer">
+                            <i class="fa-solid fa-user-circle"></i>
+                            <span>b****k</span>
+                        </div>
+                        <div class="detail-review-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <span>10</span>
+                        </div>
+                        <span class="detail-review-date">2026.03.10</span>
+                    </div>
+                    <p class="detail-review-text">마음이 따뜻해지는 책입니다. 읽는 내내 위로를 받았어요. 주변에도 추천하고 싶습니다.</p>
+                    <div class="detail-review-actions">
+                        <button><i class="fa-regular fa-thumbs-up"></i> 좋아요 (23)</button>
+                        <button><i class="fa-regular fa-comment"></i> 댓글 (2)</button>
+                    </div>
+                </div>
+                <div class="detail-review-item">
+                    <div class="detail-review-header">
+                        <div class="detail-reviewer">
+                            <i class="fa-solid fa-user-circle"></i>
+                            <span>s*****a</span>
+                        </div>
+                        <div class="detail-review-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i>
+                            <span>8</span>
+                        </div>
+                        <span class="detail-review-date">2026.03.08</span>
+                    </div>
+                    <p class="detail-review-text">문체가 아름답고 이야기 전개가 자연스럽습니다. 한 번 읽기 시작하면 놓을 수 없었어요.</p>
+                    <div class="detail-review-actions">
+                        <button><i class="fa-regular fa-thumbs-up"></i> 좋아요 (15)</button>
+                        <button><i class="fa-regular fa-comment"></i> 댓글 (0)</button>
+                    </div>
+                </div>
+                <div class="detail-review-item">
+                    <div class="detail-review-header">
+                        <div class="detail-reviewer">
+                            <i class="fa-solid fa-user-circle"></i>
+                            <span>m***7</span>
+                        </div>
+                        <div class="detail-review-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <span>10</span>
+                        </div>
+                        <span class="detail-review-date">2026.03.05</span>
+                    </div>
+                    <p class="detail-review-text">올해 읽은 책 중 최고입니다. 작가님의 다음 작품이 기대됩니다!</p>
+                    <div class="detail-review-actions">
+                        <button><i class="fa-regular fa-thumbs-up"></i> 좋아요 (42)</button>
+                        <button><i class="fa-regular fa-comment"></i> 댓글 (5)</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 이벤트 -->
+        <section class="detail-section" id="detailEvent">
+            <h2 class="detail-section-title"><i class="fa-solid fa-gift"></i> 이벤트</h2>
+            <div class="detail-event-cards">
+                <div class="detail-event-card">
+                    <img src="img/36_1.jpg" alt="이벤트 1">
+                    <div class="detail-event-info">
+                        <h4>봄맞이 독서 챌린지</h4>
+                        <p>3월 한 달간 5권 읽기 도전! 선착순 굿즈 증정</p>
+                        <span>2026.03.01 ~ 03.31</span>
+                    </div>
+                </div>
+                <div class="detail-event-card">
+                    <img src="img/37_2.jpg" alt="이벤트 2">
+                    <div class="detail-event-info">
+                        <h4>2026 문학동네 추천 도서전</h4>
+                        <p>문학동네 추천 도서 최대 25% 할인</p>
+                        <span>2026.03.10 ~ 04.10</span>
+                    </div>
+                </div>
+                <div class="detail-event-card">
+                    <img src="img/37_3.jpg" alt="이벤트 3">
+                    <div class="detail-event-info">
+                        <h4>책온도 굿즈 3월호 증정</h4>
+                        <p>2만원 이상 구매 시 한정 굿즈 증정</p>
+                        <span>2026.03.01 ~ 소진시까지</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 같은 저자의 다른 책 -->
+        <section class="detail-section detail-related-section">
+            <div class="detail-related-header">
+                <div class="detail-related-tabs">
+                    <button class="detail-related-tab active" data-tab="author">같은 저자</button>
+                    <button class="detail-related-tab" data-tab="publisher">같은 출판사</button>
+                    <button class="detail-related-tab" data-tab="category">같은 분야</button>
+                </div>
+                <div class="detail-related-nav">
+                    <span class="detail-related-page" id="relatedPage">1 / 1</span>
+                    <button class="detail-related-arrow" id="relatedPrev"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="detail-related-arrow" id="relatedNext"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </div>
+            <div class="detail-related-books" id="detailRelated">
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-links-bar">
+                <a href="#">회사소개</a>
+                <a href="#">채용안내</a>
+                <a href="#">이용약관</a>
+                <a href="#" class="footer-link-bold">개인정보처리방침</a>
+                <a href="#">청소년 보호정책</a>
+                <a href="#">중고매장</a>
+                <a href="#">제휴·마케팅 안내</a>
+            </div>
+            <div class="footer-bottom-section">
+                <div class="footer-company">
+                    <p class="footer-company-name">(주)책온도커뮤니케이션</p>
+                    <p>대표이사 홍길동 &nbsp; 사업자등록 201-81-23094</p>
+                    <p class="footer-copyright">&copy; Book Ondo Communication. All Rights Reserved.</p>
+                </div>
+                <div class="footer-cs">
+                    <p class="footer-cs-title">고객센터 1544-0000</p>
+                    <div class="footer-cs-btns">
+                        <a href="#" class="footer-cs-btn">1:1 문의</a>
+                        <a href="#" class="footer-cs-btn">FAQ</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="fa-solid fa-chevron-up"></i>
+    </button>
+
+    <script src="detail.js"></script>
+</body>
+</html>

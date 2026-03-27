@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>책온도 - 당신의 마음에 맞는 온도의 책 한 권</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <!-- 상단 탑바 -->
+    <div class="top-bar">
+        <div class="top-bar-inner">
+            <span><i class="fa-solid fa-sun"></i> 오늘의 온도: 따뜻한 봄날 22°C</span>
+            <div class="top-bar-links">
+                <a href="#"><i class="fa-regular fa-user"></i> 로그인</a>
+                <a href="#"><i class="fa-solid fa-user-plus"></i> 회원가입</a>
+                <a href="#"><i class="fa-regular fa-circle-question"></i> 고객센터</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 헤더 -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="#" class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
+                <div class="logo-mark">
+                    <i class="fa-solid fa-temperature-three-quarters"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>책온도</h1>
+                    <span class="logo-sub">Book Ondo</span>
+                </div>
+            </a>
+            <div class="search-bar">
+                <select class="search-category">
+                    <option>통합검색</option>
+                    <option>제목</option>
+                    <option>저자</option>
+                    <option>출판사</option>
+                </select>
+                <input type="text" id="searchInput" placeholder="어떤 책을 찾고 계신가요?" />
+                <button id="searchBtn" class="search-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+            <div class="header-icons">
+                <a href="#" class="icon-link">
+                    <i class="fa-regular fa-heart"></i>
+                    <span>찜목록</span>
+                </a>
+                <a href="#" class="icon-link">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>내서재</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1단 네비게이션 (메인 카테고리) -->
+    <nav class="main-nav nav-primary">
+        <div class="nav-inner">
+            <a href="#" class="nav-link active" data-category="all"><strong>국내도서</strong></a>
+            <a href="#" class="nav-link" data-category="전자책">전자책</a>
+            <a href="#" class="nav-link" data-category="외국도서">외국도서</a>
+            <a href="#" class="nav-link" data-category="굿즈">책온도 굿즈</a>
+            <a href="#" class="nav-link" data-category="중고">중고도서</a>
+            <a href="#" class="nav-link" data-category="음반">음반</a>
+            <a href="#" class="nav-link" data-category="블루레이">블루레이</a>
+            <a href="#" class="nav-link" data-category="커피">커피</a>
+        </div>
+    </nav>
+
+    <!-- 2단 네비게이션 (서브 메뉴) -->
+    <nav class="main-nav nav-secondary">
+        <div class="nav-inner">
+            <a href="#" class="nav-link"><i class="fa-solid fa-bars"></i> 분야보기</a>
+            <a href="#" class="nav-link nav-highlight">읽기의 계보</a>
+            <a href="#" class="nav-link">추천마법사</a>
+            <a href="#" class="nav-link">베스트</a>
+            <a href="#" class="nav-link">새로나온책</a>
+            <a href="#" class="nav-link">이벤트</a>
+            <a href="#" class="nav-link">정가인하도서</a>
+            <a href="#" class="nav-link">추천도서</a>
+            <a href="#" class="nav-link">작가와의 만남</a>
+            <a href="#" class="nav-link">북펀드</a>
+        </div>
+    </nav>
+
+    <!-- 메인 콘텐츠 -->
+    <main class="main-content">
+
+        <!-- 섹션 1: 알라딘 스타일 3단 레이아웃 -->
+        <section class="section hero-section">
+            <div class="hero-3col">
+
+                <!-- 왼쪽 사이드바 -->
+                <aside class="hero-sidebar-left">
+                    <a href="category.html?type=event" class="sidebar-link active"><i class="fa-solid fa-gift"></i> 이벤트</a>
+                    <a href="category.html?type=travel" class="sidebar-link"><i class="fa-solid fa-plane"></i> 여행지감</a>
+                    <a href="category.html?type=study" class="sidebar-link"><i class="fa-solid fa-book"></i> 참고서</a>
+                    <a href="category.html?type=idol" class="sidebar-link"><i class="fa-solid fa-star"></i> 아이돌</a>
+                    <a href="category.html?type=author" class="sidebar-link"><i class="fa-solid fa-pen-fancy"></i> 작가전</a>
+                </aside>
+
+                <!-- 메인 콘텐츠 -->
+                <div class="hero-center">
+                    <!-- 슬라이더 + 1차 탭바 (한 세트) -->
+                    <div class="hero-slider-group">
+                        <div class="hero-main">
+                            <button class="hero-arrow hero-arrow-left" onclick="slideHero(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+                            <div class="hero-viewport">
+                                <div class="hero-track" id="heroSlider"></div>
+                            </div>
+                            <button class="hero-arrow hero-arrow-right" onclick="slideHero(1)"><i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                        <div class="hero-tabs">
+                            <div class="hero-tabs-inner">
+                                <button class="hero-tab active" onclick="loadHeroTab('에세이', this)">편집장의 선택</button>
+                                <button class="hero-tab" onclick="loadHeroTab('소설', this)">이 주의 책</button>
+                                <button class="hero-tab" onclick="loadHeroTab('추천 도서', this)">추천 이벤트</button>
+                                <button class="hero-tab" onclick="loadHeroTab('신간', this)">신간 소개</button>
+                                <button class="hero-tab" onclick="loadHeroTab('인기 도서', this)">눈에 띄는 새책</button>
+                                <button class="hero-tab" onclick="loadHeroTab('베스트셀러', this)">화제의 책</button>
+                                <button class="hero-tab" onclick="loadHeroTab('문학', this)">이벤트 굿즈</button>
+                                <button class="hero-tab" onclick="loadHeroTab('자기계발', this)">지금 편당증</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2차 서브탭 + 독자 북펀드 (좌우 분리) -->
+                    <div class="hero-sub-wrapper">
+                        <!-- 왼쪽: 서브탭 + 책 그리드 -->
+                        <div class="hero-sub-main">
+                            <div class="hero-sub-bar">
+                                <div class="hero-sub-tabs">
+                                    <button class="hero-sub-tab active" onclick="switchSubTab('인문학 고전', this)">편집장의 선택</button>
+                                    <button class="hero-sub-tab" onclick="switchSubTab('웹소설', this)">eBook</button>
+                                    <button class="hero-sub-tab" onclick="switchSubTab('일본 소설', this)">외국도서</button>
+                                    <button class="hero-sub-tab" onclick="switchSubTab('역사 다큐', this)">알라딘 유튜브 <span style="display:inline-block;background:#ff5722;color:#fff;font-size:10px;font-weight:700;padding:0 4px;border-radius:2px;margin-left:2px;vertical-align:middle;">N</span></button>
+                                    <button class="hero-sub-tab" onclick="switchSubTab('캘린더 다이어리', this)">알라딘굿즈</button>
+                                </div>
+                                <div class="hero-sub-nav">
+                                    <button class="hero-sub-arrow" onclick="slideHeroTab(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+                                    <span class="hero-page-indicator" id="heroPageIndicator">1 / 1</span>
+                                    <button class="hero-sub-arrow" onclick="slideHeroTab(1)"><i class="fa-solid fa-chevron-right"></i></button>
+                                </div>
+                            </div>
+                            <div class="hero-tab-content">
+                                <div class="hero-tab-viewport">
+                                    <div class="hero-tab-track" id="heroTabBooks"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 오른쪽: 독자 북펀드 -->
+                        <aside class="hero-bookfund">
+                            <div class="bookfund-header">
+                                <span>독자 북펀드</span>
+                            </div>
+                            <div class="bookfund-body">
+                                <div class="bookfund-slider">
+                                    <div class="bookfund-track" id="bookfundTrack">
+                                        <div class="bookfund-slide" onclick="goBookfundDetail('경계를 살다', '김이현', '문학동네', 'img/38.jpg')" style="cursor:pointer"><img src="img/38.jpg" alt="북펀드 1"></div>
+                                        <div class="bookfund-slide" onclick="goBookfundDetail('봄의 문장들', '이정하', '창비', 'img/37_2.jpg')" style="cursor:pointer"><img src="img/37_2.jpg" alt="북펀드 2"></div>
+                                        <div class="bookfund-slide" onclick="goBookfundDetail('읽는 사람의 시간', '박소영', '민음사', 'img/37_3.jpg')" style="cursor:pointer"><img src="img/37_3.jpg" alt="북펀드 3"></div>
+                                    </div>
+                                </div>
+                                <div class="bookfund-nav">
+                                    <button class="bookfund-arrow" onclick="slideBookfund(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+                                    <span class="bookfund-page" id="bookfundPage">1 / 3</span>
+                                    <button class="bookfund-arrow" onclick="slideBookfund(1)"><i class="fa-solid fa-chevron-right"></i></button>
+                                </div>
+                                <span class="bookfund-ad">AD</span>
+                            </div>
+                        </aside>
+                    </div>
+                </div>
+
+                <!-- 오른쪽 사이드바 -->
+                <aside class="hero-sidebar-right">
+                    <div class="sidebar-goods-card">
+                        <span class="sidebar-goods-badge">이벤트 굿즈</span>
+                        <img src="img/5.jpg" alt="굿즈 상품">
+                        <p class="sidebar-goods-title">책온도 굿즈 3월호</p>
+                        <p class="sidebar-goods-desc">책과함께 무료배송</p>
+                    </div>
+                    <div class="sidebar-ad-card">
+                        <i class="fa-solid fa-truck-fast"></i>
+                        <p><strong>무료배송</strong></p>
+                        <p class="sidebar-ad-sub">저기도서종합몰</p>
+                    </div>
+                    <div class="sidebar-ad-card">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                        <p><strong>교과서 소설<br>다보기</strong></p>
+                    </div>
+                </aside>
+
+            </div>
+        </section>
+
+        <!-- 섹션 2: 베스트셀러 TOP 10 -->
+        <section class="section bestseller-section">
+            <div class="section-header">
+                <div class="section-title-group">
+                    <span class="section-icon trophy"><i class="fa-solid fa-trophy"></i></span>
+                    <div>
+                        <h2>베스트셀러 TOP 10</h2>
+                        <p class="section-desc">지금 가장 사랑받는 책</p>
+                    </div>
+                </div>
+                <a href="#" class="more-link">전체보기 <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="bestseller-grid" id="bestsellerList">
+            </div>
+        </section>
+
+        <!-- 젊은 작가 배너 -->
+        <section class="young-author-banner">
+            <div class="young-author-inner">
+                <div class="young-author-left">
+                    <span class="young-author-badge">2026 젊은 작가</span>
+                    <span class="young-author-sub">봄을 여는 3개의 시<span class="ya-hanja">詩</span> 선</span>
+                </div>
+                <div class="young-author-center">
+                    <span class="young-author-title">The Poets' Spring</span>
+                </div>
+                <div class="young-author-portraits">
+                    <div class="ya-portrait"><img src="img/10.jfif" alt="작가 1"></div>
+                    <div class="ya-portrait"><img src="img/11.jfif" alt="작가 2"></div>
+                    <div class="ya-portrait"><img src="img/12.jfif" alt="작가 3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 섹션 3: 카테고리별 탭 -->
+        <section class="section category-section">
+            <div class="section-header">
+                <div class="section-title-group">
+                    <span class="section-icon"><i class="fa-solid fa-layer-group"></i></span>
+                    <div>
+                        <h2>카테고리별 추천</h2>
+                        <p class="section-desc">장르별로 만나는 좋은 책</p>
+                    </div>
+                </div>
+            </div>
+            <div class="category-tabs">
+                <button class="tab-btn active" data-tab="novel"><i class="fa-solid fa-book"></i> 소설</button>
+                <button class="tab-btn" data-tab="essay"><i class="fa-solid fa-feather"></i> 에세이</button>
+                <button class="tab-btn" data-tab="selfhelp"><i class="fa-solid fa-seedling"></i> 자기계발</button>
+                <button class="tab-btn" data-tab="humanities"><i class="fa-solid fa-brain"></i> 인문학</button>
+                <button class="tab-btn" data-tab="poetry"><i class="fa-solid fa-pen-fancy"></i> 시</button>
+            </div>
+            <div class="category-books" id="categoryBooks">
+            </div>
+        </section>
+
+        <!-- 섹션: 책온도 유튜브 -->
+        <section class="section youtube-section">
+            <div class="section-header">
+                <div class="section-title-group">
+                    <span class="section-icon youtube"><i class="fa-brands fa-youtube"></i></span>
+                    <div>
+                        <h2>책온도 유튜브 <i class="fa-solid fa-chevron-right" style="font-size:12px;color:#999"></i></h2>
+                        <p class="section-desc">책과 함께하는 영상 콘텐츠</p>
+                    </div>
+                </div>
+            </div>
+            <div class="youtube-layout">
+                <div class="youtube-main">
+                    <div class="youtube-player">
+                        <img src="img/8.webp" alt="책온도 유튜브" class="youtube-cover">
+                        <i class="fa-solid fa-circle-play youtube-play-btn"></i>
+                    </div>
+                    <p class="youtube-main-title">마음이 구겨진 분들을 위한 따뜻한 책 추천 | 책온도</p>
+                </div>
+                <div class="youtube-side">
+                    <div class="youtube-related">
+                        <h4>관련상품</h4>
+                        <div class="youtube-related-book">
+                            <img src="img/5.jpg" alt="관련 도서">
+                            <div class="youtube-related-info">
+                                <a href="#">뮤지션이 좋아하는 뮤지션, 당신에게 전하는 별처럼 따스하게 삶을 위안하는 힐링 그림책</a>
+                                <p class="youtube-book-title">찬란 세탁소</p>
+                                <p class="youtube-book-author">선우정아 글/이마리아 그림<br>퍼머넌트북스(Permanent Books)</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="youtube-thumbs">
+                        <div class="youtube-thumb">
+                            <div class="youtube-thumb-img">
+                                <img src="img/3.jpg" alt="영상 1">
+                                <i class="fa-solid fa-circle-play"></i>
+                            </div>
+                        </div>
+                        <div class="youtube-thumb">
+                            <div class="youtube-thumb-img">
+                                <img src="img/4.jpg" alt="영상 2">
+                                <i class="fa-solid fa-circle-play"></i>
+                            </div>
+                        </div>
+                        <div class="youtube-thumb">
+                            <div class="youtube-thumb-img">
+                                <img src="img/8.webp" alt="영상 3">
+                                <i class="fa-solid fa-circle-play"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 섹션: 카드뉴스로 보는 책 + 채널 + 사락 -->
+        <section class="section cardnews-section">
+            <div class="cardnews-layout">
+
+                <!-- 왼쪽: 카드뉴스로 보는 책 -->
+                <div class="cardnews-left">
+                    <div class="cardnews-header">
+                        <h3>카드뉴스로 보는 책</h3>
+                        <span class="cardnews-pager">1 / 3</span>
+                    </div>
+                    <div class="cardnews-card-wrapper">
+                        <button class="channel-hover-arrow channel-hover-left" onclick="slideCardnews(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+                        <div class="cardnews-viewport">
+                            <div class="cardnews-track" id="cardnewsTrack">
+                                <!-- 페이지 1 -->
+                                <div class="cardnews-card-content">
+                                    <div class="cardnews-quote">
+                                        <p class="cardnews-q">Q. '찬란 세탁소'는 마음이 상하고 구겨진 사람들의 마음을 세탁해 주는 곳입니다.</p>
+                                        <p class="cardnews-a"><strong>선우정아 |</strong> 제가 해리 포터 키즈다 보니 덤블도어 같은 존재가 되어 마음 세탁법을 설명해 주는 거죠. (웃음) 저 역시 한날 마음이 다쳐 세탁이 필요한 인간이지만, 사람들의 마음을 마법처럼 달래 주면서 비법을 조금 알려주는 존재가 되면 좋겠다고 생각했어요.</p>
+                                    </div>
+                                    <div class="cardnews-interview">
+                                        <img src="img/9.jpg" alt="인터뷰 이미지" class="cardnews-interview-img">
+                                    </div>
+                                </div>
+                                <!-- 페이지 2 -->
+                                <div class="cardnews-card-content">
+                                    <div class="cardnews-quote">
+                                        <p class="cardnews-q">Q. 글을 쓸 때 가장 중요하게 생각하는 것은 무엇인가요?</p>
+                                        <p class="cardnews-a"><strong>김영하 |</strong> 독자가 첫 문장을 읽는 순간 멈출 수 없게 만드는 것. 그것이 소설가의 의무라고 생각합니다. 이야기의 힘은 결국 호기심에서 옵니다. 다음 페이지를 넘기게 만드는 힘, 그것이 작가가 가진 유일한 무기입니다.</p>
+                                    </div>
+                                    <div class="cardnews-interview">
+                                        <img src="img/18.jpg" alt="인터뷰 이미지" class="cardnews-interview-img">
+                                    </div>
+                                </div>
+                                <!-- 페이지 3 -->
+                                <div class="cardnews-card-content">
+                                    <div class="cardnews-quote">
+                                        <p class="cardnews-q">Q. 책이 독자에게 줄 수 있는 가장 큰 선물은 무엇이라고 생각하시나요?</p>
+                                        <p class="cardnews-a"><strong>정세랑 |</strong> 혼자가 아니라는 감각이요. 누군가 나와 비슷한 감정을 느꼈고, 그것을 언어로 만들어냈다는 사실 자체가 위로가 됩니다. 책은 결국 '당신은 혼자가 아닙니다'라는 메시지를 전하는 가장 오래된 매체라고 생각해요.</p>
+                                    </div>
+                                    <div class="cardnews-interview">
+                                        <img src="img/2.png" alt="인터뷰 이미지" class="cardnews-interview-img">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="channel-hover-arrow channel-hover-right" onclick="slideCardnews(1)"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- 오른쪽 -->
+                <div class="cardnews-right">
+
+                    <!-- 채널 섹션 -->
+                    <div class="cardnews-channel">
+                        <div class="cardnews-header">
+                            <h3>채널책온도 <i class="fa-solid fa-chevron-right" style="font-size:11px;color:#999"></i></h3>
+                            <span class="cardnews-pager">1 / 2</span>
+                        </div>
+                        <div class="channel-cards-wrapper">
+                        <button class="channel-hover-arrow channel-hover-left" onclick="slideChannel(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+                        <div class="channel-viewport">
+                            <div class="channel-track" id="channelTrack">
+                                <!-- 페이지 1 -->
+                                <div class="channel-cards">
+                                    <div class="channel-card">
+                                        <img src="img/18.jpg" alt="채널 1">
+                                        <h5>덧없이 짧은 것에 대한 예찬, 파반느</h5>
+                                        <p>이자연의 장면의 전환</p>
+                                    </div>
+                                    <div class="channel-card">
+                                        <img src="img/8.webp" alt="채널 2">
+                                        <h5>&lt;왕과 사는 남자&gt;, '단종' 관련 도서 판매 현황은?</h5>
+                                        <p>뉴스</p>
+                                    </div>
+                                    <div class="channel-card">
+                                        <img src="img/2.png" alt="채널 3">
+                                        <h5>구독하기 좋은 뉴스레터</h5>
+                                        <p>이다와 모호넌의 반려인간 관찰일지</p>
+                                    </div>
+                                </div>
+                                <!-- 페이지 2 -->
+                                <div class="channel-cards">
+                                    <div class="channel-card">
+                                        <img src="img/4.jpg" alt="채널 4">
+                                        <h5>올 봄, 읽어야 할 신간 에세이 5선</h5>
+                                        <p>에디터 픽</p>
+                                    </div>
+                                    <div class="channel-card">
+                                        <img src="img/5.jpg" alt="채널 5">
+                                        <h5>작가가 직접 고른 인생 책 리스트</h5>
+                                        <p>작가 인터뷰</p>
+                                    </div>
+                                    <div class="channel-card">
+                                        <img src="img/3.jpg" alt="채널 6">
+                                        <h5>독서 모임, 어떻게 시작할까?</h5>
+                                        <p>독서 가이드</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="channel-hover-arrow channel-hover-right" onclick="slideChannel(1)"><i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                        <div class="channel-tags">
+                            <span>추천 기사</span>
+                            <a href="#">#인터뷰</a>
+                            <a href="#">#큐레이션</a>
+                            <a href="#">#당신의 책장</a>
+                            <a href="#">#당신의 작업실</a>
+                        </div>
+                    </div>
+
+                    <!-- 사락 섹션 -->
+                    <div class="cardnews-sarak">
+                        <div class="cardnews-header">
+                            <h3>사락 <i class="fa-solid fa-chevron-right" style="font-size:11px;color:#999"></i></h3>
+                            <div class="sarak-pager">
+                                <span class="sarak-dot active"></span>
+                                <span class="sarak-dot"></span>
+                                <span class="cardnews-pager" style="margin-left:8px">2 / 2</span>
+                            </div>
+                        </div>
+                        <div class="sarak-cards-wrapper">
+                        <button class="channel-hover-arrow channel-hover-left" onclick="slideSarak(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+                        <div class="sarak-viewport">
+                            <div class="sarak-track" id="sarakTrack">
+                                <!-- 페이지 1 -->
+                                <div class="sarak-cards">
+                                    <div class="sarak-card">
+                                        <div class="sarak-card-img">
+                                            <img src="img/3.jpg" alt="사락">
+                                        </div>
+                                        <h5>사락</h5>
+                                        <p>사락 둘러보기</p>
+                                    </div>
+                                    <div class="sarak-card">
+                                        <div class="sarak-card-img">
+                                            <img src="img/4.jpg" alt="선착순 상품권">
+                                        </div>
+                                        <h5>선착순 5천명 상품권</h5>
+                                        <p>사락 앱 설치 이벤트</p>
+                                    </div>
+                                    <div class="sarak-card">
+                                        <div class="sarak-card-img">
+                                            <img src="img/5.jpg" alt="독서 미션">
+                                        </div>
+                                        <h5>독서 미션즉시 포인트!</h5>
+                                        <p>미션 시작할 사락</p>
+                                    </div>
+                                </div>
+                                <!-- 페이지 2 -->
+                                <div class="sarak-cards">
+                                    <div class="sarak-card">
+                                        <div class="sarak-card-img">
+                                            <img src="img/9.jpg" alt="독서 챌린지">
+                                        </div>
+                                        <h5>3월 독서 챌린지</h5>
+                                        <p>매일 30분 읽기</p>
+                                    </div>
+                                    <div class="sarak-card">
+                                        <div class="sarak-card-img">
+                                            <img src="img/18.jpg" alt="북클럽">
+                                        </div>
+                                        <h5>사락 북클럽 모집</h5>
+                                        <p>함께 읽는 즐거움</p>
+                                    </div>
+                                    <div class="sarak-card">
+                                        <div class="sarak-card-img">
+                                            <img src="img/8.webp" alt="리뷰 이벤트">
+                                        </div>
+                                        <h5>베스트 리뷰어 선정</h5>
+                                        <p>포인트 2배 적립</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="channel-hover-arrow channel-hover-right" onclick="slideSarak(1)"><i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                        <div class="sarak-users">
+                            <span>이달의 사락</span>
+                            <a href="#">@y******9</a>
+                            <a href="#">@m*****7</a>
+                            <a href="#">@b*******s</a>
+                            <a href="#">@g***1</a>
+                            <a href="#">@r****0</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 섹션 4: 북토크 -->
+        <section class="section event-section">
+            <div class="section-header">
+                <div class="section-title-group">
+                    <span class="section-icon"><i class="fa-solid fa-microphone"></i></span>
+                    <div>
+                        <h2>북토크</h2>
+                        <p class="section-desc">작가를 직접 만나는 특별한 시간</p>
+                    </div>
+                </div>
+                <a href="#" class="more-link">전체보기 <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="event-cards">
+                <div class="event-card">
+                    <div class="event-badge ongoing"><i class="fa-solid fa-circle"></i> 진행중</div>
+                    <div class="event-card-img"><img src="img/46.jpg" alt="한강 북토크"></div>
+                    <div class="event-info">
+                        <h3>한강 작가 북토크</h3>
+                        <p>노벨문학상 수상 기념, 작품 세계를 들여다보는 시간</p>
+                        <span class="event-meta"><i class="fa-solid fa-location-dot"></i> 책온도 광화문점 3F</span>
+                        <span class="event-date"><i class="fa-regular fa-clock"></i> 2026.03.20 (목) 19:00</span>
+                        <span class="event-seat"><i class="fa-solid fa-chair"></i> 잔여 12석</span>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-badge upcoming"><i class="fa-regular fa-circle"></i> 예정</div>
+                    <div class="event-card-img"><img src="img/47.jpg" alt="정세랑 북토크"></div>
+                    <div class="event-info">
+                        <h3>정세랑 작가와의 대화</h3>
+                        <p>신작 출간 기념 온라인 북토크 - "시선으로부터"를 말하다</p>
+                        <span class="event-meta"><i class="fa-solid fa-video"></i> 온라인 (Zoom 생중계)</span>
+                        <span class="event-date"><i class="fa-regular fa-clock"></i> 2026.03.28 (금) 20:00</span>
+                        <span class="event-seat"><i class="fa-solid fa-users"></i> 선착순 300명</span>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-badge upcoming"><i class="fa-regular fa-circle"></i> 예정</div>
+                    <div class="event-card-img"><img src="img/48.jpg" alt="김영하 특강"></div>
+                    <div class="event-info">
+                        <h3>김영하의 글쓰기 특강</h3>
+                        <p>소설 쓰기의 비밀 - 첫 문장에서 마지막 마침표까지</p>
+                        <span class="event-meta"><i class="fa-solid fa-location-dot"></i> 책온도 강남점 이벤트홀</span>
+                        <span class="event-date"><i class="fa-regular fa-clock"></i> 2026.04.05 (토) 14:00</span>
+                        <span class="event-seat"><i class="fa-solid fa-chair"></i> 접수 예정</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 섹션 5: 이벤트 -->
+        <section class="section event-section">
+            <div class="section-header">
+                <div class="section-title-group">
+                    <span class="section-icon"><i class="fa-solid fa-gift"></i></span>
+                    <div>
+                        <h2>이벤트</h2>
+                        <p class="section-desc">책온도에서 준비한 특별한 혜택</p>
+                    </div>
+                </div>
+                <a href="#" class="more-link">전체보기 <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="event-cards">
+                <div class="event-card">
+                    <div class="event-badge ongoing"><i class="fa-solid fa-circle"></i> 진행중</div>
+                    <div class="event-card-img"><img src="img/50.jpg" alt="독서 챌린지"></div>
+                    <div class="event-info">
+                        <h3>봄맞이 독서 챌린지</h3>
+                        <p>3월 한 달간 5권 읽기 도전! 완독 인증 시 책온도 한정 굿즈 증정</p>
+                        <span class="event-date"><i class="fa-regular fa-clock"></i> 2026.03.01 ~ 03.31</span>
+                        <span class="event-reward"><i class="fa-solid fa-gift"></i> 한정판 북마크 세트 + 적립금 3,000원</span>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-badge ongoing"><i class="fa-solid fa-circle"></i> 진행중</div>
+                    <div class="event-card-img"><img src="img/37_2.jpg" alt="첫 구매 혜택"></div>
+                    <div class="event-info">
+                        <h3>책온도 첫 구매 혜택</h3>
+                        <p>신규 회원 첫 주문 시 15% 할인 쿠폰 즉시 지급</p>
+                        <span class="event-date"><i class="fa-regular fa-clock"></i> 상시 진행</span>
+                        <span class="event-reward"><i class="fa-solid fa-ticket"></i> 15% 할인 쿠폰 + 무료배송</span>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-badge ongoing"><i class="fa-solid fa-circle"></i> 진행중</div>
+                    <div class="event-card-img"><img src="img/37_3.jpg" alt="리뷰 이벤트"></div>
+                    <div class="event-info">
+                        <h3>이달의 베스트 리뷰어</h3>
+                        <p>3월 리뷰 왕을 찾습니다! 매월 우수 리뷰어 3명 선정</p>
+                        <span class="event-date"><i class="fa-regular fa-clock"></i> 매월 1일 ~ 말일</span>
+                        <span class="event-reward"><i class="fa-solid fa-trophy"></i> 문화상품권 5만원 + 책온도 뱃지</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 검색 결과 모달 -->
+    <div class="search-modal" id="searchModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-magnifying-glass"></i> 검색 결과</h2>
+                <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body" id="searchResults">
+            </div>
+        </div>
+    </div>
+
+    <!-- 책 상세 모달 -->
+    <div class="book-detail-modal" id="bookDetailModal">
+        <div class="detail-content">
+            <button class="modal-close" onclick="closeDetailModal()"><i class="fa-solid fa-xmark"></i></button>
+            <div id="bookDetail">
+            </div>
+        </div>
+    </div>
+
+    <!-- 푸터 -->
+    <footer class="footer">
+        <div class="footer-inner">
+
+            <!-- 1단: 공지사항 + 검색 + 빠른서비스 + 출판사 안내 -->
+            <div class="footer-top-section">
+                <div class="footer-top-col">
+                    <h4>공지사항 <i class="fa-solid fa-chevron-right" style="font-size:10px"></i></h4>
+                    <ul class="footer-notice-list">
+                        <li><a href="#">· 3월 신용카드 무이자 안내</a></li>
+                        <li><a href="#">· [채용공고] 책온도 매장 신규 기획/운영</a></li>
+                        <li><a href="#">· [채용공고] 프론트엔드 개발자 모집</a></li>
+                        <li><a href="#">· [채용공고] 백엔드 개발자 모집</a></li>
+                        <li><a href="#">· 책온도 AI 엔지니어 모집</a></li>
+                    </ul>
+                </div>
+                <div class="footer-top-col">
+                    <h4>검색</h4>
+                    <div class="footer-search-box">
+                        <input type="text" placeholder="검색어를 입력하세요">
+                        <button><i class="fa-solid fa-magnifying-glass"></i></button>
+                    </div>
+                    <div class="footer-search-radios">
+                        <label><input type="radio" name="fSearch" checked> FAQ</label>
+                        <label><input type="radio" name="fSearch"> 공지사항</label>
+                        <label><input type="radio" name="fSearch"> 서비스 안내</label>
+                    </div>
+                </div>
+                <div class="footer-top-col">
+                    <h4>빠른 서비스</h4>
+                    <a href="#">반품/교환</a>
+                    <a href="#">신청 증빙서류 신청</a>
+                    <a href="#">미배송 신고</a>
+                    <a href="#">입금신고</a>
+                </div>
+                <div class="footer-top-col">
+                    <h4>출판사, 판매자 안내</h4>
+                    <a href="#">제휴 &amp; 마케팅 안내</a>
+                    <a href="#">출판사/공급사 안내</a>
+                    <a href="#">광고 안내</a>
+                    <a href="#">판매자 매니저</a>
+                    <a href="#">학교/기업/기관 대량구매</a>
+                </div>
+            </div>
+
+            <!-- 2단: 서비스 카테고리 -->
+            <div class="footer-service-section">
+                <div class="footer-svc-col">
+                    <h5>스페셜 서비스</h5>
+                    <a href="#">독자 북펀드</a>
+                    <a href="#">책온도 멤버십</a>
+                    <a href="#">선물하기 / 선물상품권</a>
+                    <a href="#">책온도 US</a>
+                    <a href="#">알림센터</a>
+                    <a href="#">품절도서센터</a>
+                    <a href="#">책온도 캐시</a>
+                </div>
+                <div class="footer-svc-col">
+                    <h5>가격 만족</h5>
+                    <a href="#">2천원 추가 마일리지</a>
+                    <a href="#">Thanks 적립금</a>
+                    <a href="#">최저가 보상제도</a>
+                </div>
+                <div class="footer-svc-col">
+                    <h5>배송 만족</h5>
+                    <a href="#">양탄자배송/당일배송</a>
+                    <a href="#">편의점 배송</a>
+                    <a href="#">수령일 예고제</a>
+                </div>
+                <div class="footer-svc-col">
+                    <h5>블로그 &amp; SNS</h5>
+                    <a href="#">책온도 북틀</a>
+                    <a href="#">책온도 서재</a>
+                    <a href="#">책온도 트위터</a>
+                    <a href="#">책온도 페이스북</a>
+                    <a href="#">책온도 인스타그램</a>
+                </div>
+                <div class="footer-svc-col">
+                    <h5>웹 &amp; 모바일</h5>
+                    <a href="#">Open API</a>
+                    <a href="#">모바일/앱</a>
+                </div>
+                <div class="footer-svc-col">
+                    <h5>제휴 서비스</h5>
+                    <a href="#">문화상품권(지류/온라인)</a>
+                    <a href="#">컬쳐랜드상품권</a>
+                    <a href="#">에쓰오일 S포인트</a>
+                    <a href="#">문화누리카드</a>
+                    <a href="#">책온도 전자도서관</a>
+                </div>
+            </div>
+
+            <!-- 3단: 링크 바 -->
+            <div class="footer-links-bar">
+                <a href="#">회사소개</a>
+                <a href="#">채용안내</a>
+                <a href="#">이용약관</a>
+                <a href="#" class="footer-link-bold">개인정보처리방침</a>
+                <a href="#">청소년 보호정책</a>
+                <a href="#">중고매장</a>
+                <a href="#">제휴·마케팅 안내</a>
+                <a href="#">판매자 매니저</a>
+                <a href="#">출판사·공급사 안내</a>
+                <a href="#">광고 안내</a>
+                <a href="#">학교/기업/기관 대량구매</a>
+            </div>
+
+            <!-- 4단: 회사 정보 + 고객센터 -->
+            <div class="footer-bottom-section">
+                <div class="footer-company">
+                    <p class="footer-company-name">(주)책온도커뮤니케이션</p>
+                    <p>대표이사 홍길동 &nbsp; 사업자등록 201-81-23094 &nbsp; 통신판매업신고 2003-서울중구-01520</p>
+                    <p>이메일 privacy@bookondo.kr &nbsp; 호스팅 제공자 책온도커뮤니케이션</p>
+                    <p>(본사) 서울시 중구 서소문로 89-31</p>
+                    <p class="footer-copyright">&copy; Book Ondo Communication. All Rights Reserved.</p>
+                </div>
+                <div class="footer-cs">
+                    <p class="footer-cs-title">고객센터 1544-0000 (발신자 부담)</p>
+                    <p>서울시 마포구 백범로 71 숭도빌딩 7층</p>
+                    <p>Fax 02-6926-2600</p>
+                    <div class="footer-cs-btns">
+                        <a href="#" class="footer-cs-btn">1:1 문의</a>
+                        <a href="#" class="footer-cs-btn">FAQ</a>
+                    </div>
+                    <a href="#" class="footer-store-link"><i class="fa-solid fa-location-dot"></i> 중고매장 위치, 영업시간 안내</a>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- 맨위로 버튼 -->
+    <button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="fa-solid fa-chevron-up"></i>
+    </button>
+
+    <script src="app.js"></script>
+</body>
+</html>

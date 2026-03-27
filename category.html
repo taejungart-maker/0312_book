@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>책온도</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <!-- 상단 탑바 -->
+    <div class="top-bar">
+        <div class="top-bar-inner">
+            <span><i class="fa-solid fa-sun"></i> 오늘의 온도: 따뜻한 봄날 22°C</span>
+            <div class="top-bar-links">
+                <a href="#"><i class="fa-regular fa-user"></i> 로그인</a>
+                <a href="#"><i class="fa-solid fa-user-plus"></i> 회원가입</a>
+                <a href="#"><i class="fa-regular fa-circle-question"></i> 고객센터</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 헤더 -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="index.html" class="logo">
+                <div class="logo-mark">
+                    <i class="fa-solid fa-temperature-three-quarters"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>책온도</h1>
+                    <span class="logo-sub">Book Ondo</span>
+                </div>
+            </a>
+            <div class="search-bar">
+                <select class="search-category">
+                    <option>통합검색</option>
+                    <option>제목</option>
+                    <option>저자</option>
+                    <option>출판사</option>
+                </select>
+                <input type="text" id="searchInput" placeholder="어떤 책을 찾고 계신가요?" />
+                <button id="searchBtn" class="search-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+            <div class="header-icons">
+                <a href="#" class="icon-link">
+                    <i class="fa-regular fa-heart"></i>
+                    <span>찜목록</span>
+                </a>
+                <a href="#" class="icon-link">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>내서재</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1단 네비게이션 -->
+    <nav class="main-nav nav-primary">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-link active"><strong>국내도서</strong></a>
+            <a href="#" class="nav-link">전자책</a>
+            <a href="#" class="nav-link">외국도서</a>
+            <a href="#" class="nav-link">책온도 굿즈</a>
+            <a href="#" class="nav-link">중고도서</a>
+            <a href="#" class="nav-link">음반</a>
+            <a href="#" class="nav-link">블루레이</a>
+            <a href="#" class="nav-link">커피</a>
+        </div>
+    </nav>
+
+    <!-- 2단 네비게이션 -->
+    <nav class="main-nav nav-secondary">
+        <div class="nav-inner">
+            <a href="#" class="nav-link"><i class="fa-solid fa-bars"></i> 분야보기</a>
+            <a href="#" class="nav-link nav-highlight">읽기의 계보</a>
+            <a href="#" class="nav-link">추천마법사</a>
+            <a href="#" class="nav-link">베스트</a>
+            <a href="#" class="nav-link">새로나온책</a>
+            <a href="#" class="nav-link">이벤트</a>
+            <a href="#" class="nav-link">정가인하도서</a>
+            <a href="#" class="nav-link">추천도서</a>
+            <a href="#" class="nav-link">작가와의 만남</a>
+            <a href="#" class="nav-link">북펀드</a>
+        </div>
+    </nav>
+
+    <!-- 카테고리 페이지 메인 -->
+    <main class="category-page">
+
+        <!-- 브레드크럼 -->
+        <div class="detail-breadcrumb">
+            <a href="index.html">HOME</a> <i class="fa-solid fa-chevron-right"></i>
+            <span id="catBreadcrumb">이벤트</span>
+        </div>
+
+        <!-- 카테고리 헤더 배너 -->
+        <section class="cat-banner" id="catBanner">
+            <div class="cat-banner-inner">
+                <i class="fa-solid fa-gift cat-banner-icon" id="catIcon"></i>
+                <div class="cat-banner-text">
+                    <h1 id="catTitle">이벤트</h1>
+                    <p id="catDesc">책온도에서 준비한 특별한 이벤트를 만나보세요</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 추천 도서 -->
+        <section class="cat-section">
+            <h2 class="cat-section-title"><i class="fa-solid fa-fire"></i> 추천 도서</h2>
+            <div class="cat-books-grid" id="catFeatured">
+                <div class="loading">추천 도서를 불러오는 중</div>
+            </div>
+        </section>
+
+        <!-- 전체 도서 목록 -->
+        <section class="cat-section">
+            <h2 class="cat-section-title"><i class="fa-solid fa-list"></i> 전체 도서</h2>
+            <div class="cat-books-list" id="catAllBooks">
+                <div class="loading">도서를 불러오는 중</div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-links-bar">
+                <a href="#">회사소개</a>
+                <a href="#">채용안내</a>
+                <a href="#">이용약관</a>
+                <a href="#" class="footer-link-bold">개인정보처리방침</a>
+                <a href="#">청소년 보호정책</a>
+                <a href="#">중고매장</a>
+                <a href="#">제휴·마케팅 안내</a>
+            </div>
+            <div class="footer-bottom-section">
+                <div class="footer-company">
+                    <p class="footer-company-name">(주)책온도커뮤니케이션</p>
+                    <p>대표이사 홍길동 &nbsp; 사업자등록 201-81-23094</p>
+                    <p class="footer-copyright">&copy; Book Ondo Communication. All Rights Reserved.</p>
+                </div>
+                <div class="footer-cs">
+                    <p class="footer-cs-title">고객센터 1544-0000</p>
+                    <div class="footer-cs-btns">
+                        <a href="#" class="footer-cs-btn">1:1 문의</a>
+                        <a href="#" class="footer-cs-btn">FAQ</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="fa-solid fa-chevron-up"></i>
+    </button>
+
+    <script src="category.js"></script>
+</body>
+</html>
